@@ -1,0 +1,9 @@
+node_modules/
+.meta-os/
+.env
+.env.*
+!.env.example
+coverage/
+*.log
+
+.meta/

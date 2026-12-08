@@ -1,0 +1,20 @@
+{
+  "name": "meta-ads-operating-system",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "meta-os": "bin/meta.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node bin/meta.js demo",
+    "check": "node scripts/check.js"
+  },
+  "dependencies": {
+    "sharp": "0.35.6"
+  }
+}
