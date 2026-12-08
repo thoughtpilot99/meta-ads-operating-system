@@ -1,6 +1,6 @@
 ﻿# Meta Ads Operating System
 
-<p align="center"><img src="public/brand/frontal-logo-on-light.svg" alt="Frontal" width="230"></p>
+<p align="center"><img src="public/brand/frontal-logo-on-light.svg#gh-light-mode-only" alt="Frontal" width="230"><img src="public/brand/frontal-logo-on-dark.svg#gh-dark-mode-only" alt="Frontal" width="230"></p>
 
 <p align="center"><strong>A Frontal open-source lead magnet for running B2B Meta Ads with Claude Code.</strong><br>Plan campaigns, prepare creative, inspect lead quality, and review pipeline with a human approving account changes.</p>
 
@@ -187,7 +187,7 @@ The CLI records action approvals and results locally. It does not call Meta to c
 
 ## Branding and Frontal assets
 
-The README uses Frontal's light logo from `public/brand/frontal-logo-on-light.svg`. The repository also includes the dark logo and icon. Keep the logo files intact when redistributing the lead magnet; use the light logo on light backgrounds and the dark logo on dark backgrounds. The rendered ad images use each client's workspace brand settings, not Frontal branding by default. Add a client's approved logo and color palette in that client's private config before rendering.
+The README switches between Frontal's official light and dark SVG wordmarks to stay legible with GitHub's selected theme. Both variants and the Frontal icon are in `public/brand/`. Keep these files intact when redistributing the lead magnet. Demo workspaces are generated locally under the ignored `.meta/` directory and are not committed. The rendered ad images use each client's workspace brand settings, not Frontal branding by default; add a client's approved logo and color palette in that client's private config before rendering.
 
 Frontal provides B2B paid media and account-based marketing services. This lead magnet is a practical demonstration of the campaign planning and qualified-pipeline workflow, not a guarantee of campaign performance. See [Frontal Paid Media](https://frontal.so/services/paid-media) and [Frontal](https://frontal.so).
 
