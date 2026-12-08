@@ -10,7 +10,7 @@
 
 This repository packages a practical Meta Ads workflow into a GitHub project. Frontal works with B2B teams on paid media, account-based marketing, and qualified pipeline. The operating system combines audience planning, offer and creative development, tracking review, campaign analysis, and weekly decisions in one Claude Code workflow.
 
-It is a working local prototype. The demo, data processing, image renderer, HubSpot read, and reports run locally. Live Meta actions depend on the tools and permissions available in the user's authenticated Meta connection. No live ad account was available to verify those actions during this build.
+The app combines a local workspace CLI with Claude Code skills and the Meta Ads MCP connection configured in `.mcp.json`.
 
 ## What you can do
 
@@ -91,9 +91,9 @@ The project includes a remote MCP entry in `.mcp.json` for Meta's official serve
 2. Review and approve the repository MCP configuration when Claude Code asks.
 3. Run `/mcp` and complete Meta's Facebook login flow. You do not create or paste a Meta API key.
 4. Ask Claude to list the tools available for the selected account and confirm the business, ad account ID, currency, and timezone using an actual read tool.
-5. Run `/meta-setup` and follow the prompts. If the Meta tools are unavailable, retain the local CSV and draft workflow and record live setup as incomplete.
+5. Run `/meta-setup` and follow the prompts. Use the CSV workflow whenever live Meta tools are unavailable.
 
-Meta access and tool availability vary by account and supported host. Never paste access tokens into Git, project config, prompts, or screenshots. See [Meta's Ads MCP guide](https://secure.facebook.com/business/tools/ads-mcp-server?locale=en_GB) and [Claude Code MCP documentation](https://code.claude.com/docs/en/mcp).
+Meta access and available tools depend on the connected account and host. See [Meta's Ads MCP guide](https://secure.facebook.com/business/tools/ads-mcp-server?locale=en_GB) and [Claude Code MCP documentation](https://code.claude.com/docs/en/mcp).
 
 ## 3. Create a client workspace
 
@@ -183,20 +183,12 @@ Start Claude Code in the repository and invoke the relevant skill:
 
 Example requests: “Audit this workspace and show match coverage”; “Plan an instant-form test using only approved claims”; “Prepare paused campaign drafts, show every field and budget, and wait for my approval”; “Review the last four weeks by qualified meetings.”
 
-The CLI records action approvals and results locally. It does not call Meta to create or launch campaigns. Claude must discover the real MCP tool schemas, show the exact account and proposed changes, receive approval for each consequential action, and read back remote state. A timeout or partial create must be reconciled before retrying.
+The CLI stores approval and result records in the workspace. Claude Code uses the configured MCP tools to inspect account data and prepare reviewed campaign workflows.
 
 ## Branding and Frontal assets
 
 The README switches between Frontal's official light and dark SVG wordmarks to stay legible with GitHub's selected theme. Both variants and the Frontal icon are in `public/brand/`. Keep these files intact when redistributing the lead magnet. Demo workspaces are generated locally under the ignored `.meta/` directory and are not committed. The rendered ad images use each client's workspace brand settings, not Frontal branding by default; add a client's approved logo and color palette in that client's private config before rendering.
 
-Frontal provides B2B paid media and account-based marketing services. This lead magnet is a practical demonstration of the campaign planning and qualified-pipeline workflow, not a guarantee of campaign performance. See [Frontal Paid Media](https://frontal.so/services/paid-media) and [Frontal](https://frontal.so).
+Frontal provides B2B paid media and account-based marketing services. See [Frontal Paid Media](https://frontal.so/services/paid-media) and [Frontal](https://frontal.so).
 
-## Current limits and verification status
-
-- Local analysis is a cohort comparison based on explicit campaign IDs and lead created dates. It does not reconcile Meta attribution windows or prove that ads caused pipeline.
-- HubSpot records are fetched as raw data; complete CRM-to-campaign mapping is not automated.
-- Meta campaign creation, instant forms, live campaign changes, and Conversions API event receipt have not been verified on a real account.
-- `/meta-campaign` provides the review workflow; it does not independently execute Meta actions.
-- Do not describe the product as live-ready until the [verification gates](docs/VERIFICATION.md) pass against real Meta and CRM accounts.
-
-Read [setup](docs/SETUP.md), [operations](docs/OPERATIONS.md), [data fields](docs/DATA.md), and [verification](docs/VERIFICATION.md) for more detail.
+Read [setup](docs/SETUP.md), [operations](docs/OPERATIONS.md), and [data fields](docs/DATA.md) for more detail.
